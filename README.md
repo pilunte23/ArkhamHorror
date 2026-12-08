@@ -210,6 +210,12 @@ VITE_ASSET_HOST=
 To go back to the CDN, remove the file or set
 `VITE_ASSET_HOST=https://assets.arkhamhorror.app`.
 
+The Chained, Unchained and Forbidden card faces use the FAQ 2.5 images. For
+French local play, place those AVIF files in `frontend/public/img/arkham/fr/cards/`
+alongside the other French cards. The selected asset host must serve them; if a
+face is missing, the app displays the normal card instead. Earlier taboo lists
+use a face only when its printed adjustment matches that list.
+
 If you add new images, sync them to S3 and regenerate the manifest:
 ```
 make sync-and-manifest

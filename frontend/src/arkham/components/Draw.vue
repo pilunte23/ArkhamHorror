@@ -8,6 +8,7 @@ import type { Game } from '@/arkham/types/Game'
 import {computed, ref, watch} from 'vue'
 import { imgsrc } from '@/arkham/helpers';
 import { cardImage } from '@/arkham/cardImages';
+import { tabooArtSuffix } from '@/arkham/tabooArt';
 import { useI18n } from 'vue-i18n';
 import AbilityButton from '@/arkham/components/AbilityButton.vue';
 import Card from '@/arkham/components/Card.vue';
@@ -53,7 +54,7 @@ const topOfDeckCard = computed(() =>
 const topOfDeck = computed(() => {
   const topCard = topOfDeckCard.value
   if (!topCard) return imgsrc("backs/back_player.jpg")
-  return cardImage(topCard.cardCode, topCard.mutated ? `_${topCard.mutated}` : '')
+  return cardImage(topCard.cardCode, tabooArtSuffix(topCard.cardCode, topCard.tabooList, topCard.mutated))
 })
 
 const playTopOfDeckAction = computed(() => {

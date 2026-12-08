@@ -11,6 +11,7 @@ import {
   type VNodeRef,
 } from 'vue'
 import { cardImg, formatContent, imgsrc, isLocalized, toCamelCase, withoutLanguageRoot } from '@/arkham/helpers'
+import { withoutTabooFace } from '@/arkham/tabooArt'
 import { useUnwatermarked, warmCards } from '@/arkham/unwatermark'
 import { homebrewTokenMap } from '@/arkham/homebrewAssets'
 import { originalArt } from '@/arkham/artVariants'
@@ -91,10 +92,12 @@ const loadAR = (url: string) => {
   i.decoding = 'async'
   i.onload = () => imgARCache.set(url, i.naturalWidth / i.naturalHeight)
   i.onerror = () => {
+    const base = withoutTabooFace(url)
     const english = withoutLanguageRoot(url)
-    if (english !== url) {
-      imgRedirect.set(url, english)
-      loadAR(english)
+    const fallback = base !== url ? base : english
+    if (fallback !== url) {
+      imgRedirect.set(url, fallback)
+      loadAR(fallback)
     } else {
       imgBroken.add(url)
     }

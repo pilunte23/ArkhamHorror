@@ -6,6 +6,7 @@ import type { AbilityLabel, AbilityMessage, Message } from '@/arkham/types/Messa
 import { MessageType } from '@/arkham/types/Message'
 import { imgsrc } from '@/arkham/helpers'
 import { cardImage } from '@/arkham/cardImages'
+import { tabooArtSuffix } from '@/arkham/tabooArt'
 import { cardProhibition, isProhibited } from '@/arkham/cardProhibitions'
 import ProhibitedBadge from '@/arkham/components/ProhibitedBadge.vue'
 import AbilityButton from '@/arkham/components/AbilityButton.vue'
@@ -159,8 +160,8 @@ const cardBack = computed(() => {
 })
 
 const image = computed(() => {
-  const { cardCode, mutated } = cardContents.value
-  return cardImage(cardCode, mutated ? `_${mutated}` : '')
+  const { cardCode, mutated, tabooList } = cardContents.value
+  return cardImage(cardCode, tabooArtSuffix(cardCode, tabooList, mutated))
 })
 
 const cardDef = computed(() =>

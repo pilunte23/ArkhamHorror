@@ -10,6 +10,7 @@ import {
 import type { CardDef } from '@/arkham/types/CardDef'
 import type { Game } from '@/arkham/types/Game'
 import type { Source } from '@/arkham/types/Source'
+import { tabooArtSuffix } from '@/arkham/tabooArt'
 
 export function cardArt(cardCode: string, suffix: string = ''): string {
   return `${cardCode.replace(/^c/, '')}${suffix}`
@@ -138,7 +139,7 @@ export function sourceCardCode(source: Source, game: Game): string | null {
       if (asset.cardCode === 'c90052') return '90052b'
       return null
     }
-    const mutated = asset.mutated ? `_${asset.mutated}` : ''
+    const mutated = tabooArtSuffix(asset.cardCode, asset.taboo, asset.mutated)
     return cardArt(asset.cardCode, mutated)
   }
 
@@ -156,7 +157,7 @@ export function sourceCardCode(source: Source, game: Game): string | null {
   if (source.tag === 'EventSource') {
     const event = game.events[source.contents as string]
     if (!event) return null
-    const mutated = event.mutated ? `_${event.mutated}` : ''
+    const mutated = tabooArtSuffix(event.cardCode, event.taboo, event.mutated)
     return cardArt(event.cardCode, mutated)
   }
 

@@ -2,6 +2,7 @@
 import { computed, onMounted } from 'vue';
 import { imgsrc } from '@/arkham/helpers';
 import { cardImage } from '@/arkham/cardImages';
+import { tabooArtSuffix } from '@/arkham/tabooArt';
 import type { Modifier } from '@/arkham/types/Modifier';
 import { type Tokens } from '@/arkham/types/Token';
 import { cardFacedown, type Card, type CardContents } from '@/arkham/types/Card';
@@ -94,7 +95,7 @@ const image = computed(() => {
   }
   const revealed = props.revealed && !isEnemyLocationCard.value
   const suffix = !revealed && isFlipped ? 'b' : ''
-  const mutatedSuffix = mutated ? `_${mutated}` : ''
+  const mutatedSuffix = suffix && !mutated ? '' : tabooArtSuffix(cardCode, cardContents.value.tabooList, mutated)
   /* A def can name art other than its card code -- the Roman Soldier has no
    * number in the pack, so its art is `:ages-unwound:xsoldier` after the core
    * `xpolyp`/`xreanimated`. Art equals the code for all but a handful of cards,

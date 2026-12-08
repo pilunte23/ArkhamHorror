@@ -3,6 +3,8 @@ import { cardImgPath } from '@/arkham/helpers';
 import { Tokens } from '@/arkham/types/Token';
 import { customizationsDecoder, Customization } from '@/arkham/types/Customization';
 import { v2Optional } from '@/arkham/parser';
+import { tabooArtSuffix } from '@/arkham/tabooArt';
+import { type TabooList, tabooListDecoder } from '@/arkham/types/TabooList';
 
 export type Card = PlayerCard | EncounterCard | VengeanceCard;
 
@@ -76,9 +78,11 @@ export function cardImage(card: Card | CardContents) {
     return card.tag === 'PlayerCard' || card.tag === 'CardContents' ? 'backs/back_player.jpg' : 'backs/back_encounter.jpg'
   }
   const side = cardIsFlipped(card) ? 'b' : ''
+  const contents = toCardContents(card)
+  const variant = side ? '' : tabooArtSuffix(contents.cardCode, contents.tabooList, contents.mutated)
   // TODO, send art with cards next to
   const art = cardArt(card) || asCardCode(card).replace(/^c/, '')
-  return cardImgPath(`${art}${side}`)
+  return cardImgPath(`${art}${side}${variant}`)
 }
 
 export function toCardContents(card: Card | CardContents): CardContents {
@@ -111,6 +115,7 @@ export type CardContents = {
   customizations?: Customization[]
   mutated?: string
   chained?: string
+  tabooList?: TabooList
   meta?: Record<string, any>
   // owner === searching investigator => their own zone; another id => that
   // investigator's zone; null/absent => the scenario "Abyss" deck (owner-less).
@@ -145,6 +150,7 @@ export const cardContentsDecoder = JsonDecoder.object<CardContents>(
     customizations: v2Optional(customizationsDecoder),
     mutated: v2Optional(JsonDecoder.string()),
     chained: v2Optional(JsonDecoder.string()),
+    tabooList: v2Optional(tabooListDecoder),
     meta: v2Optional(JsonDecoder.succeed()),
     owner: v2Optional(JsonDecoder.string()),
   },

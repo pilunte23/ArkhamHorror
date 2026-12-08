@@ -9,6 +9,7 @@ import Token from '@/arkham/components/Token.vue';
 import * as ArkhamGame from '@/arkham/types/Game';
 import { AbilityLabel, AbilityMessage, Message, MessageType } from '@/arkham/types/Message';
 import { cardImg } from '@/arkham/helpers';
+import { tabooArtSuffix } from '@/arkham/tabooArt';
 import AbilityButton from '@/arkham/components/AbilityButton.vue'
 import * as Arkham from '@/arkham/types/Skill';
 
@@ -31,7 +32,7 @@ const debugging = ref(false)
 
 const cardCode = computed(() => props.skill.cardCode)
 const image = computed(() => {
-  const mutated = props.skill.mutated ? `_${props.skill.mutated}` : ''
+  const mutated = tabooArtSuffix(cardCode.value, props.skill.taboo, props.skill.mutated)
   return cardImg(`${cardCode.value.replace(/^c/, '')}${mutated}`)
 })
 const choices = computed(() => ArkhamGame.choices(props.game, props.playerId))

@@ -4,6 +4,7 @@ import { Tokens, tokensDecoder } from '@/arkham/types/Token';
 import { Customization, customizationsDecoder } from '@/arkham/types/Customization';
 import { Placement, placementDecoder } from '@/arkham/types/Placement';
 import { v2Optional } from '@/arkham/parser';
+import { type TabooList, tabooListDecoder } from '@/arkham/types/TabooList';
 import {
   Card,
   cardDecoder,
@@ -19,6 +20,7 @@ export type Event = {
   tokens: Tokens;
   customizations: Customization[];
   mutated?: string;
+  taboo?: TabooList;
   placement: Placement;
 }
 
@@ -32,5 +34,6 @@ export const eventDecoder = JsonDecoder.object<Event>({
   tokens: tokensDecoder,
   customizations: customizationsDecoder,
   mutated: v2Optional(JsonDecoder.string()),
+  taboo: v2Optional(tabooListDecoder),
   placement: placementDecoder,
 }, 'Event');

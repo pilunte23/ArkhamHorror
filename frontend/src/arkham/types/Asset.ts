@@ -10,6 +10,7 @@ import { Placement, placementDecoder } from '@/arkham/types/Placement';
 import { Tokens, tokensDecoder } from '@/arkham/types/Token';
 import { Customization, customizationsDecoder } from '@/arkham/types/Customization';
 import { Modifier, modifierDecoder } from '@/arkham/types/Modifier';
+import { type TabooList, tabooListDecoder } from '@/arkham/types/TabooList';
 
 export type Asset = {
   id: string;
@@ -50,6 +51,7 @@ export type Asset = {
   modifiers?: Modifier[];
   mutated?: string;
   chained?: string;
+  taboo?: TabooList;
   placement: Placement
   rifleStatus?: 'Jammed' | 'NotJammed';
 }
@@ -90,6 +92,7 @@ export const assetDecoder = JsonDecoder.object<Asset>({
   modifiers: v2Optional(JsonDecoder.array<Modifier>(modifierDecoder, 'Modifier[]')),
   mutated: v2Optional(JsonDecoder.string()),
   chained: v2Optional(JsonDecoder.string()),
+  taboo: v2Optional(tabooListDecoder),
   placement: placementDecoder,
   rifleStatus: v2Optional(JsonDecoder.oneOf<'Jammed' | 'NotJammed'>([
     JsonDecoder.isExactly('Jammed'),

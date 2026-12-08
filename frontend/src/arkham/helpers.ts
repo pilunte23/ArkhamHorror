@@ -12,6 +12,7 @@ import {
   isCustomCardCode,
 } from '@/arkham/customCards'
 import { normalizeArkhamBuildDeckCodes } from '@/arkham/arkhamBuildImport'
+import { withoutTabooFace } from '@/arkham/tabooArt'
 
 interface ImageHelper {
   root: string
@@ -110,6 +111,12 @@ export function installLocalizedImageFallback() {
       if (!(img instanceof HTMLImageElement)) return
       if (img.dataset.fallbackChain !== undefined) return
       const url = img.currentSrc || img.src
+      const base = withoutTabooFace(url)
+      if (base !== url) {
+        if (img.srcset) img.removeAttribute('srcset')
+        img.src = base
+        return
+      }
       const match = url.match(languageRootPattern())
       if (!match) return
       const [, root, rawPath] = match
